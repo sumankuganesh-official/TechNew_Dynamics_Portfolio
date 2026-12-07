@@ -13,21 +13,21 @@ export function CompanyLogo({
   const [imgFailed, setImgFailed] = useState(false);
 
   const boxSizes = {
-    sm: 'h-9 w-9 text-xs',
-    md: 'h-10 w-10 text-sm',
-    lg: 'h-12 w-12 text-base',
+    sm: 'h-10 w-10 sm:h-11 sm:w-11 text-xs',
+    md: 'h-12 w-12 text-sm',
+    lg: 'h-16 w-16 text-lg',
   };
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
       <div
-        className={`relative flex items-center justify-center rounded-xl border border-violet-500/35 bg-gradient-to-br from-slate-900 via-[#0d1326] to-slate-950 shadow-[0_0_24px_-6px_rgba(139,92,246,0.45)] overflow-hidden ${boxSizes[size]}`}
+        className={`relative shrink-0 flex items-center justify-center rounded-xl border border-cyan-400/40 bg-[#050814] shadow-[0_0_24px_-6px_rgba(34,211,238,0.45)] overflow-hidden ${boxSizes[size]}`}
       >
         {!imgFailed ? (
           <img
             src={COMPANY_CONFIG.logoPath}
             alt={`${COMPANY_CONFIG.name} logo`}
-            className="h-full w-full object-contain p-1.5"
+            className="h-full w-full object-contain"
             onError={() => setImgFailed(true)}
           />
         ) : (
@@ -43,11 +43,11 @@ export function CompanyLogo({
 
       {showWordmark && (
         <div className="flex flex-col leading-none">
-          <span className="font-display text-sm sm:text-base font-semibold tracking-[0.14em] uppercase text-white">
+          <span className="font-display text-sm sm:text-base font-bold tracking-[0.12em] uppercase text-white whitespace-nowrap">
             {COMPANY_CONFIG.name}
           </span>
-          <span className="mt-1 hidden sm:block font-mono-tech text-[10px] tracking-[0.22em] text-slate-400 uppercase">
-            Innovation • Engineering
+          <span className="mt-1 font-mono-tech text-[7.5px] sm:text-[9.5px] tracking-[0.14em] sm:tracking-[0.2em] text-cyan-300/80 uppercase whitespace-nowrap">
+            {COMPANY_CONFIG.tagline}
           </span>
         </div>
       )}

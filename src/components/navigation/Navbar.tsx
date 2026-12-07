@@ -32,10 +32,29 @@ export function Navbar() {
   }, []);
 
   const handleNavClick = (id: string) => {
+    const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const scrollToTarget = () => {
+      if (id === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      const headerOffset = window.innerWidth >= 640 ? 80 : 64;
+      const targetTop =
+        target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    };
+
+    if (wasMobileOpen) {
+      // Wait for the mobile menu collapse animation before scrolling
+      window.setTimeout(scrollToTarget, 280);
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -57,7 +76,7 @@ export function Navbar() {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl"
+          className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl"
         >
           <CompanyLogo size="sm" />
         </a>

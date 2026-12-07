@@ -27,7 +27,12 @@ export function HeroSection() {
   }, [reducedMotion]);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerOffset = window.innerWidth >= 640 ? 80 : 64;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   };
 
   return (

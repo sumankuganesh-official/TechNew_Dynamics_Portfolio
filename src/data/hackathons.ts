@@ -12,7 +12,7 @@ import type {
  * Only set `verifiedDeadlineIso` when the exact year, date, and timezone are confirmed
  * so inaccurate countdowns are never displayed.
  */
-export const UPCOMING_HACKATHONS: UpcomingHackathon[] = [
+export const REGISTERED_HACKATHONS: UpcomingHackathon[] = [
   {
     id: 'galaxium-nexus-v3',
     name: 'Galaxium Nexus',
@@ -25,7 +25,7 @@ export const UPCOMING_HACKATHONS: UpcomingHackathon[] = [
       'Global AI & Autonomous Systems Venture SaaS Championship focused on next-generation intelligent and autonomous software ventures.',
     registrationUrl:
       'https://unstop.com/hackathons/galuxium-nexus-v3-the-global-ai-autonomous-systems-venture-saas-championship-galuxium-1800395',
-    registrationStatus: 'Upcoming',
+    registrationStatus: 'Registered',
   },
   {
     id: 'agentra-2k26',
@@ -37,7 +37,7 @@ export const UPCOMING_HACKATHONS: UpcomingHackathon[] = [
     description:
       'Agentic AI innovation challenge spotlighting autonomous workflows, reasoning systems, and real-world AI applications.',
     registrationUrl: 'https://agentra-2k26.devpost.com/',
-    registrationStatus: 'Upcoming',
+    registrationStatus: 'Registered',
   },
 ];
 

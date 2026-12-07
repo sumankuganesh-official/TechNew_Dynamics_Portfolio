@@ -62,12 +62,12 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     name: 'Suman K',
     initials: 'SK',
     photo: '/assets/team/suman-k.jpg',
-    role: 'AI Engineer',
+    role: 'AI Engineer and Founder',
     bio: "Suman K. is an Electronics and Communication Engineering student at Rajalakshmi Institute of Technology, Chennai, and the Founder of Technew Dynamics. Passionate about emerging technologies, he focuses on building innovative solutions at the intersection of Artificial Intelligence, Embedded Systems, IoT, and Automation.",
     skills: ["AI/ML", "Software Development", "Basic Electronics"],
     linkedinUrl: "https://www.linkedin.com/in/suman-kuganesh-00129b436/",
     portfolioUrl: null,
-    teamIds: ['agentic-ai-agi', 'foody-software', 'core-hardware'],
+    teamIds: ['agentic-ai-agi', 'foody-software', 'medical-hardware'],
   },
   'ganesh-kumar-s': {
     id: 'ganesh-kumar-P',
@@ -87,9 +87,9 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     initials: 'KN',
     photo: '/assets/team/kishore-n.jpg',
     role: null,
-    bio: null,
+    bio: "i, I'm Kishore N, a First-Year Computer Science and Engineering student and Full-Stack Developer passionate about building modern, scalable, and user-focused applications.I work across the full stack, developing responsive web applications using React.js, Node.js, Tailwind CSS, and Supabase. I also integrate AI-powered features using the Google Gemini API and build standalone Android applications. I'm interested in solving real-world problems through technology, exploring emerging tools, and transforming innovative ideas into functional software products.Tech Stack: React.js | Node.js | Tailwind CSS | Supabase | JavaScript | Gemini API | Android Development Areas of Interest: Full-Stack Development | AI Integration | Web Technologies | Mobile Application Development | Software Engineering Always learning, building, experimenting, and improving.",
     skills: [],
-    linkedinUrl: null,
+    linkedinUrl: "https://www.linkedin.com/in/kishore-n-2b923140b/",
     portfolioUrl: null,
     teamIds: ['agentic-ai-agi', 'foody-software'],
   },
@@ -106,7 +106,7 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     teamIds: ['foody-software'],
   },
   logeshwaran: {
-    id: 'Logeswaran M V',
+    id: 'logeshwaran',
     name: 'Logeswaran M V',
     initials: 'LG',
     photo: '/assets/team/logeshwaran.jpg',
@@ -115,7 +115,7 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     skills: [],
     linkedinUrl: null,
     portfolioUrl: null,
-    teamIds: ['core-hardware'],
+    teamIds: ['medical-hardware'],
   },
   vairamuthu: {
     id: 'vairamuthu',
@@ -127,7 +127,7 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     skills: [' AIML and electronics'],
     linkedinUrl: 'https://www.linkedin.com/in/vaira-muthu-8bab87433/',
     portfolioUrl: null,
-    teamIds: ['core-hardware'],
+    teamIds: ['medical-hardware'],
   },
 };
 
@@ -154,7 +154,15 @@ export const TEAM_DIVISIONS: TeamDivision[] = [
       'Applied biomedical engineering research',
       'Practical clinical device prototyping',
     ],
-    memberIds: ['rishi-vignesh', 'suhel-khan', 'sanjay', 'ramu'],
+    memberIds: [
+      'rishi-vignesh',
+      'suhel-khan',
+      'sanjay',
+      'ramu',
+      'suman-k',
+      'vairamuthu',
+      'logeshwaran',
+    ],
     featuredProjectId: 'neonatal-jaundice',
   },
   {
@@ -195,25 +203,7 @@ export const TEAM_DIVISIONS: TeamDivision[] = [
     memberIds: ['suman-k', 'kishore-n', 'ganesh-kumar-s', 'sarathi-s'],
     featuredProjectId: 'foody',
   },
-  {
-    id: 'core-hardware',
-    code: 'TEAM 04',
-    name: 'Core Team Hardware',
-    shortName: 'Core Hardware',
-    domain: 'Hardware Research & Exploration',
-    accent: 'cyan',
-    primaryWork: 'Hardware Research Initiatives',
-    projectStatus: 'Research Phase',
-    description:
-      'A core hardware research group investigating foundational hardware architectures, embedded systems, and next-generation engineering concepts.',
-    highlights: [
-      'Core hardware architecture research',
-      'Foundational systems exploration',
-      'Cross-division engineering support',
-    ],
-    memberIds: ['logeshwaran', 'vairamuthu', 'suman-k'],
-    featuredProjectId: null,
-  },
+
 ];
 
 export function getMembersByIds(ids: string[]): TeamMember[] {

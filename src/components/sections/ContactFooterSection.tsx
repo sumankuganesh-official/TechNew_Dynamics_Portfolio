@@ -101,10 +101,7 @@ export function ContactFooterSection() {
         {/* Footer Bottom */}
         <div className="mt-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 border-t border-slate-900 pt-10">
           <div>
-            <CompanyLogo size="sm" />
-            <p className="mt-3 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-slate-400">
-              {COMPANY_CONFIG.tagline}
-            </p>
+            <CompanyLogo size="md" />
           </div>
 
           <nav aria-label="Footer Navigation" className="flex flex-wrap gap-x-6 gap-y-2">

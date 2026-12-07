@@ -59,7 +59,7 @@ export const COMPANY_CONFIG: CompanyConfig = {
     // Populate these fields when official Technew Dynamics channels are ready:
     email: null,
     linkedinUrl: null,
-    instagramUrl: null,
+    instagramUrl: 'https://www.instagram.com/technewdynamics/',
     otherLinks: [],
   },
 };

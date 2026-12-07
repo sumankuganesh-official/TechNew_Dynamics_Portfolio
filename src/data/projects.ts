@@ -29,7 +29,15 @@ export const PROJECTS: ProjectItem[] = [
       'Engineering-first prototyping approach',
     ],
     focusAreas: ['Medical Hardware', 'Healthcare Engineering', 'Applied Research'],
-    memberIds: ['rishi-vignesh', 'suhel-khan', 'sanjay', 'ramu'],
+    memberIds: [
+      'rishi-vignesh',
+      'suhel-khan',
+      'sanjay',
+      'ramu',
+      'suman-k',
+      'vairamuthu',
+      'logeshwaran',
+    ],
   },
   {
     id: 'ai-tutor-x',

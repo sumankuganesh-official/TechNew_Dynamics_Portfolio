@@ -11,16 +11,12 @@ import {
 import {
   HACKATHON_ACHIEVEMENTS,
   PARTICIPATED_HACKATHONS,
-  UPCOMING_HACKATHONS,
+  REGISTERED_HACKATHONS,
 } from '@/data/hackathons';
 import { RevealSection } from '@/components/animations/RevealSection';
 import { TiltCard3D } from '@/components/animations/TiltCard3D';
 
-type HackathonTab =
-  | 'upcoming'
-  | 'registered'
-  | 'participated'
-  | 'achievements';
+type HackathonTab = 'registered' | 'participated' | 'achievements';
 
 function VerifiedCountdown({ isoDate }: { isoDate: string }) {
   const [remaining, setRemaining] = useState<string>('');
@@ -52,22 +48,13 @@ function VerifiedCountdown({ isoDate }: { isoDate: string }) {
 }
 
 export function HackathonsSection() {
-  const [activeTab, setActiveTab] = useState<HackathonTab>('upcoming');
-
-  const registeredHackathons = UPCOMING_HACKATHONS.filter(
-    (h) => h.registrationStatus === 'Registered',
-  );
+  const [activeTab, setActiveTab] = useState<HackathonTab>('registered');
 
   const tabs: { id: HackathonTab; label: string; count: number }[] = [
     {
-      id: 'upcoming',
-      label: 'Upcoming Hackathons',
-      count: UPCOMING_HACKATHONS.length,
-    },
-    {
       id: 'registered',
       label: 'Registered Hackathons',
-      count: registeredHackathons.length,
+      count: REGISTERED_HACKATHONS.length,
     },
     {
       id: 'participated',
@@ -95,8 +82,8 @@ export function HackathonsSection() {
             Global Innovation Arena
           </h2>
           <p className="mt-4 text-base text-slate-300">
-            Tracking upcoming global AI &amp; autonomous systems competitions, active
-            team registrations, and verified participation records.
+            Tracking active team registrations in global AI &amp; autonomous systems
+            competitions, verified participation records, and hackathon achievements.
           </p>
         </RevealSection>
 
@@ -128,17 +115,11 @@ export function HackathonsSection() {
 
         {/* Tab Content */}
         <div className="mt-8">
-          {(activeTab === 'upcoming' || activeTab === 'registered') && (
+          {activeTab === 'registered' && (
             <>
-              {(activeTab === 'upcoming'
-                ? UPCOMING_HACKATHONS
-                : registeredHackathons
-              ).length > 0 ? (
+              {REGISTERED_HACKATHONS.length > 0 ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {(activeTab === 'upcoming'
-                    ? UPCOMING_HACKATHONS
-                    : registeredHackathons
-                  ).map((hackathon, idx) => (
+                  {REGISTERED_HACKATHONS.map((hackathon, idx) => (
                     <RevealSection key={hackathon.id} delay={idx * 0.08}>
                       <TiltCard3D className="flex h-full flex-col justify-between rounded-2xl glass-panel glass-panel-hover p-6 sm:p-7">
                         <div>
@@ -204,8 +185,7 @@ export function HackathonsSection() {
                     No Confirmed Registrations Listed Yet
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
-                    Upcoming target hackathons are listed under Upcoming Hackathons.
-                    Confirmed registrations will appear here once updated.
+                    Confirmed hackathon registrations will appear here once updated.
                   </p>
                 </div>
               )}

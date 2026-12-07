@@ -7,6 +7,7 @@ export function Preloader() {
   const reducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(!reducedMotion);
   const [progress, setProgress] = useState(0);
+  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -47,11 +48,20 @@ export function Preloader() {
               initial={{ scale: 0.88, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex h-20 w-20 items-center justify-center rounded-2xl border border-violet-500/40 bg-gradient-to-br from-slate-900 via-[#0d1326] to-slate-950 shadow-[0_0_50px_-10px_rgba(139,92,246,0.6)]"
+              className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-cyan-400/40 bg-[#050814] shadow-[0_0_50px_-10px_rgba(34,211,238,0.55)]"
             >
-              <span className="font-display text-2xl font-bold tracking-widest bg-gradient-to-br from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
-                {COMPANY_CONFIG.monogram}
-              </span>
+              {!imgFailed ? (
+                <img
+                  src={COMPANY_CONFIG.logoPath}
+                  alt={`${COMPANY_CONFIG.name} logo`}
+                  className="h-full w-full object-contain"
+                  onError={() => setImgFailed(true)}
+                />
+              ) : (
+                <span className="font-display text-2xl font-bold tracking-widest bg-gradient-to-br from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                  {COMPANY_CONFIG.monogram}
+                </span>
+              )}
             </motion.div>
 
             <p className="mt-6 font-display text-sm tracking-[0.28em] uppercase text-white">
