@@ -69,7 +69,7 @@ export const TEAM_MEMBERS: Record<string, TeamMember> = {
     portfolioUrl: null,
     teamIds: ['agentic-ai-agi', 'foody-software', 'core-hardware'],
   },
-  'ganesh-kumar-P': {
+  'ganesh-kumar-s': {
     id: 'ganesh-kumar-P',
     name: 'Ganesh Kumar P',
     initials: 'GK',
